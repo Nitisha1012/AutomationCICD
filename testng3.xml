@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<suite name="Suite">
+<listeners>
+<listener class-name = "BookTaskCreation.Listeners"/>
+</listeners>
+
+ <parameter name = "BaseUrl" value = "https://opssite.workpulse.com" />
+  
+ 	<parameter name ="username" value ="Nitisha"/>
+
+	<parameter name= "password" value ="QAtest123#" />
+ 	<parameter name = "accessId" value ="4444"/>
+
+   <test thread-count="5" name="Test"> 
+
+    <classes>
+      <class name="AdminLogin.WPSlogin"/>
+     <class name="BookTaskCreation.TaskCreation">
+     <method>
+
+     <Exclude name = "addGroup"/>
+     <Exclude name = "addTask"/>
+     <Exclude name = "addQuestion"/>
+     <Exclude name = "groupschedueoOT"/>
+     <Exclude name = "groupschedueRC"/>
+     
+     </method>
+     </class>
+     
+     
+   
+     
+        </classes>
+  </test> <!-- Test -->
+</suite> <!-- Suite -->

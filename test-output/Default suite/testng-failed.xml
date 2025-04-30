@@ -6,9 +6,9 @@
       <class name="BookTaskCreation.TaskCreation">
         <methods>
           <include name="addTask"/>
-          <include name="groupScheduleoOT"/>
           <include name="addGroup"/>
           <include name="groupScheduleRC"/>
+          <include name="addQuestion"/>
           <include name="setup"/>
         </methods>
       </class> <!-- BookTaskCreation.TaskCreation -->
