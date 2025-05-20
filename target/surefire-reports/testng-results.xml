@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="6" passed="6" failed="0" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-05-20T17:30:16 IST" name="Suite" finished-at="2025-05-20T17:33:08 IST" duration-ms="171045">
+    <groups>
+    </groups>
+    <test started-at="2025-05-20T17:30:16 IST" name="Book task creation" finished-at="2025-05-20T17:33:08 IST" duration-ms="171045">
+      <class name="BookTaskCreation.TaskCreation">
+        <test-method signature="setup(java.lang.String,java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:BookTaskCreation.TaskCreation@57bc27f5]" started-at="2025-05-20T17:30:17 IST" name="setup" finished-at="2025-05-20T17:30:53 IST" duration-ms="36186" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[https://opssite.workpulse.com]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Nitisha]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[QAtest123#]]>
+              </value>
+            </param>
+            <param index="3">
+              <value>
+                <![CDATA[4444]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method signature="addTask()[pri:0, instance:BookTaskCreation.TaskCreation@57bc27f5]" started-at="2025-05-20T17:30:53 IST" name="addTask" finished-at="2025-05-20T17:31:48 IST" depends-on-methods="BookTaskCreation.TaskCreation.setup" duration-ms="55046" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addTask -->
+        <test-method signature="addGroup()[pri:0, instance:BookTaskCreation.TaskCreation@57bc27f5]" started-at="2025-05-20T17:31:48 IST" name="addGroup" finished-at="2025-05-20T17:31:58 IST" depends-on-methods="BookTaskCreation.TaskCreation.addTask" duration-ms="10656" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addGroup -->
+        <test-method signature="groupScheduleRC()[pri:0, instance:BookTaskCreation.TaskCreation@57bc27f5]" started-at="2025-05-20T17:31:58 IST" name="groupScheduleRC" finished-at="2025-05-20T17:32:16 IST" depends-on-methods="BookTaskCreation.TaskCreation.addGroup" duration-ms="17944" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- groupScheduleRC -->
+        <test-method signature="addQuestion()[pri:0, instance:BookTaskCreation.TaskCreation@57bc27f5]" started-at="2025-05-20T17:32:16 IST" name="addQuestion" finished-at="2025-05-20T17:32:58 IST" depends-on-methods="BookTaskCreation.TaskCreation.groupScheduleRC" duration-ms="41324" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- addQuestion -->
+        <test-method signature="Tasklist()[pri:0, instance:BookTaskCreation.TaskCreation@57bc27f5]" started-at="2025-05-20T17:32:58 IST" name="Tasklist" finished-at="2025-05-20T17:33:08 IST" depends-on-methods="BookTaskCreation.TaskCreation.addQuestion" duration-ms="9838" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- Tasklist -->
+      </class> <!-- BookTaskCreation.TaskCreation -->
+    </test> <!-- Book task creation -->
+  </suite> <!-- Suite -->
+</testng-results>
