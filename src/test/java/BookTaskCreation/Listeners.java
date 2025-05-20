@@ -1,54 +1,100 @@
 package BookTaskCreation;
 
+import java.io.IOException;
 
+import org.openqa.selenium.WebDriver;
 import org.testng.ITestContext;
 import org.testng.ITestListener;
 import org.testng.ITestResult;
 
-//ITestListener is an interface which implements TestNG listeners
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
+import com.aventstack.extentreports.Status;
 
-	public class Listeners implements ITestListener {
+import AdminLogin.ExtentReporterNG;
+import AdminLogin.WPSlogin;
 
-		@Override		
-	    public void onFinish(ITestContext arg0) {					
-	        // TODO Auto-generated method stub				
-	        		
-	    }		
+public class Listeners extends WPSlogin implements ITestListener {
 
-	    @Override		
-	    public void onStart(ITestContext arg0) {					
-	        // TODO Auto-generated method stub				
-	        		
-	    }		
+	ExtentTest test;
+	ExtentReports extent = ExtentReporterNG.getreportobject();
+	WebDriver driver;
+	ThreadLocal<ExtentTest> extentTest = new ThreadLocal();//thread safe
+	
+	@Override
+	public void onTestStart(ITestResult result) {
+		// TODO Auto-generated method stub
+		//ITestListener.super.onTestStart(result);
+		test = extent.createTest(result.getMethod().getMethodName());
+		extentTest.set(test);//unique thread id(Error validation test)->test
+	
+	}
 
-	    @Override		
-	    public void onTestFailedButWithinSuccessPercentage(ITestResult arg0) {					
-	        // TODO Auto-generated method stub				
-	        		
-	    }		
+	@Override
+	public void onTestSuccess(ITestResult result) {
+		// TODO Auto-generated method stub
+		//ITestListener.super.onTestSuccess(result);
+		extentTest.get().log(Status.PASS, "Test Passes");
+	}
 
-	    @Override		
-	    public void onTestFailure(ITestResult arg0) {					
-	        System.out.println("TestNG Listener : Test Failled");	
-	        //write take screenshot method
-	        		
-	    }		
+	@Override
+	public void onTestFailure(ITestResult result) {
+		// TODO Auto-generated method stub
+		//ITestListener.super.onTestFailure(result);
+		test.log(Status.FAIL, "Test Filed");
+		extentTest.get().fail(result.getThrowable());
+		//screenshot
+		
+		try {
+			driver = (WebDriver) result.getTestClass().getRealClass().getField("driver").get(result.getInstance());
+		
+		} catch (Exception e1) {
+			// TODO Auto-generated catch block
+			e1.printStackTrace();
+		}
+		
+		String filePath = null;
+		try {
+			filePath = getScreenshot(result.getMethod().getMethodName(), driver);
+		} catch (IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		extentTest.get().addScreenCaptureFromPath(filePath, result.getMethod().getMethodName());
+		
+	
+	}
 
-	    @Override		
-	    public void onTestSkipped(ITestResult arg0) {					
-	        // TODO Auto-generated method stub				
-	        		
-	    }		
+	@Override
+	public void onTestSkipped(ITestResult result) {
+		// TODO Auto-generated method stub
+		ITestListener.super.onTestSkipped(result);
+	}
 
-	    @Override		
-	    public void onTestStart(ITestResult arg0) {					
-	        // TODO Auto-generated method stub				
-	        		
-	    }		
+	@Override
+	public void onTestFailedButWithinSuccessPercentage(ITestResult result) {
+		// TODO Auto-generated method stub
+		ITestListener.super.onTestFailedButWithinSuccessPercentage(result);
+	}
 
-	    @Override		
-	    public void onTestSuccess(ITestResult arg0) {					
-	        System.out.println("TestNG Listener : Test passed");				
-	        		
-	    }		
-}
+	@Override
+	public void onTestFailedWithTimeout(ITestResult result) {
+		// TODO Auto-generated method stub
+		ITestListener.super.onTestFailedWithTimeout(result);
+	}
+
+	@Override
+	public void onStart(ITestContext context) {
+		// TODO Auto-generated method stub
+		ITestListener.super.onStart(context);
+	}
+
+	@Override
+	public void onFinish(ITestContext context) {
+		// TODO Auto-generated method stub
+		//ITestListener.super.onFinish(context);
+		extent.flush();
+	}
+	}
+
+

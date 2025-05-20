@@ -8,18 +8,18 @@
   <listeners>
     <listener class-name="BookTaskCreation.Listeners"/>
   </listeners>
-  <test thread-count="5" name="Test(failed)">
+  <test thread-count="5" name="Book task creation(failed)">
     <classes>
       <class name="BookTaskCreation.TaskCreation">
         <methods>
           <include name="addTask"/>
-          <include name="addGroup"/>
           <include name="groupScheduleRC"/>
+          <include name="addGroup"/>
           <include name="addQuestion"/>
           <include name="setup"/>
           <include name="Tasklist"/>
         </methods>
       </class> <!-- BookTaskCreation.TaskCreation -->
     </classes>
-  </test> <!-- Test(failed) -->
+  </test> <!-- Book task creation(failed) -->
 </suite> <!-- Failed suite [Suite] -->

@@ -5,17 +5,15 @@
 <listener class-name = "BookTaskCreation.Listeners"/>
 </listeners>
 
- <parameter name = "BaseUrl" value = "https://opssite.workpulse.com" />
-  
- 	<parameter name ="username" value ="Nitisha"/>
 
+ 	<parameter name = "BaseUrl" value = "https://opssite.workpulse.com" />
+ 	<parameter name ="username" value ="Nitisha"/>
 	<parameter name= "password" value ="QAtest123#" />
  	<parameter name = "accessId" value ="4444"/>
 
-   <test thread-count="5" name="Test"> 
-
+   <test thread-count="5" name="Book task creation"> 
     <classes>
-      <class name="AdminLogin.WPSlogin"/>
+     <class name="AdminLogin.WPSlogin"/>
      <class name="BookTaskCreation.TaskCreation"/>
      
         </classes>

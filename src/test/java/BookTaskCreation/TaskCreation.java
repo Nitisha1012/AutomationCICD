@@ -15,9 +15,14 @@ import org.openqa.selenium.devtools.v125.performance.Performance.SetTimeDomainTi
 import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
+
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.reporter.ExtentSparkReporter;
 
 import AdminLogin.WPSlogin;
 
@@ -25,24 +30,23 @@ public class TaskCreation {
 	
 	public static WebDriver driver;
 	public static Random rnd = new Random();
-	  public static int value = rnd.nextInt(1,50);
-	  
-	 public static String taskName = "BookTask by Automation" + Integer.toString(value);
+	public static int value = rnd.nextInt(1,50); 
+	public static String taskName = "BookTask by Automation" + Integer.toString(value);
+	public static ExtentReports extent;
 	
-
 	@Test
 	@Parameters({"BaseUrl","username","password","accessId"})
 	public static void setup(String BaseUrl, String username, String password , String accessId) throws InterruptedException {
 		
 		driver  = WPSlogin.webLogin(BaseUrl,username,password,accessId);
 		Thread.sleep(3000);		
-		  
-		
+		  		
 	}
 	
 	@Test(dependsOnMethods = "addQuestion")
 	//@Test(enabled = false)
 	public static void Tasklist() throws InterruptedException {
+		
 		driver.get("https://opssite.workpulse.com/Adminbook/taskmanagement");	
 		Thread.sleep(3000);
 		
@@ -58,6 +62,7 @@ public class TaskCreation {
 	//@Test(enabled = false)
 	@Test(dependsOnMethods = "setup")
 	public static void addTask() throws InterruptedException {
+		
 		driver.get("https://opssite.workpulse.com/Adminbook/taskmanagement");
 		Thread.sleep(3000);
 		driver.findElement(By.xpath("//*[@class = \"btn btn-outline-header ng-scope\"]")).click();
@@ -70,20 +75,20 @@ public class TaskCreation {
 		driver.findElement(By.id("taskName")).sendKeys(taskName);
 		
 		driver.findElement(By.id("select_value_label_0")).click();//Add general task
-		Thread.sleep(2000);
+		Thread.sleep(4000);
 		
-		driver.findElement(By.id("select_option_48")).click();
-		//driver.findElement(By.id("select_option_49")).click();//Select general Task
+		//driver.findElement(By.xpath("//div[@class=\"md-text ng-binding\" and text()='Shift']//parent :: md-option[@class=\"ng-scope md-ink-ripple\"]")).click();//select shift
+		driver.findElement(By.xpath("//div[@class=\"md-text ng-binding\" and text()='General']")).click();//Select general Task
 		
 		driver.findElement(By.id("select_value_label_1")).click();//click on category label
 		Thread.sleep(2000);
 		
-		driver.findElement(By.id("select_option_82")).click();//select category
+		driver.findElement(By.xpath("//div[text()='Dining Room' and @class=\"md-text ng-binding\"]//parent :: md-option[@class=\"ng-scope md-ink-ripple\"]")).click();//select category
 		Thread.sleep(2000);
 		
 		driver.findElement(By.id("select_value_label_2")).click();//click on select label
 		Thread.sleep(2000);
-		driver.findElement(By.id("select_option_113")).click();//Select label
+		driver.findElement(By.xpath("//div[text()='Food Safety']")).click();//Select label
 		Thread.sleep(2000);
 			
 		driver.findElement(By.xpath("(//*[@class = \"selectionBox text-truncate\"])[1]")).click();//click on select role
@@ -97,13 +102,12 @@ public class TaskCreation {
 		WebElement iframe2 = driver.findElement(By.id("iframewpapp"));
 		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(iframe2));
 		
-		driver.findElement(By.id("role313")).click();//select role
+		driver.findElement(By.id("role307")).click();//select role
 		Thread.sleep(2000);
-		driver.findElement(By.xpath("(//*[@class=\"btn btn-save justify-content-start me-2\"])[2]")).click();//update role
+		driver.findElement(By.xpath("//a[@class=\"btn justify-content-start me-2 btn-secondary\" and text()='Update']")).click();//update role
 		Thread.sleep(2000);
 		
 		driver.navigate().back();
-		System.out.println("navigate");
 	
 		WebElement location = driver.findElement(By.xpath("//*[@id=\"mainPage\"]/div[5]/div[1]/div[2]/div[2]/div[2]/div/div/span"));
 		wait.until(ExpectedConditions.elementToBeClickable(location));
@@ -116,16 +120,17 @@ public class TaskCreation {
 		
 		WebElement iframe4 = driver.findElement(By.id("iframewpapp"));
 		wait.until(ExpectedConditions.frameToBeAvailableAndSwitchToIt(iframe4));
+		Thread.sleep(2000);
 		
-		driver.findElement(By.xpath("//label[text()=\" QSR Location 10\"]")).click();//select location
+		driver.findElement(By.xpath("//label[text()=\" QSR Location 10\"]//parent:: div[@class=\"d-flex w-100\"]")).click();//select location
 		Thread.sleep(3000);
 		driver.findElement(By.xpath("//*[@class=\"btn done-btn\"]")).click();//update location
 		Thread.sleep(3000);
 		
 		driver.navigate().back();
-		Thread.sleep(3000);
+		Thread.sleep(000);
 		
-		driver.findElement(By.xpath("//*[@id=\"mainPage\"]/div[5]/div[1]/div[1]/div/div/md-switch")).click();
+		driver.findElement(By.xpath("//*[@id=\"mainPage\"]/div[5]/div[1]/div[1]/div/div/md-switch")).click();//inactive task
 		Thread.sleep(2000);
 	
 		driver.findElement(By.xpath("//button[@class='btn btn-outline-header' and text()='Save']")).click();//click on save
@@ -133,6 +138,7 @@ public class TaskCreation {
 		System.out.println("Task created successfully.");
 		
 		Thread.sleep(5000);
+	
 		  }
 	
 	@Test(dependsOnMethods = "addTask")
@@ -142,7 +148,7 @@ public class TaskCreation {
 		driver.findElement(By.xpath("//*[@class=\"btn btn-outline-header\" and text() ='Add Group']")).click();
 		Thread.sleep(1000); 
 		driver.findElement(By.id("groupName")).sendKeys("Automation group");
-		driver.findElement(By.id("select_value_label_124")).click();//click on select equipment
+		driver.findElement(By.xpath("//div[text() = 'None']//ancestor::md-select-value[@class=\"md-select-value\"]")).click();//click on select equipment
 		Thread.sleep(4000);
 		
 		driver.findElement(By.xpath("//div[@class=\"md-select-menu-container md-active md-clickable\"]//div[@class = \"md-text ng-binding\" and text() = \"Coke Cooler\"]")).click();//select equipment
@@ -164,13 +170,19 @@ public class TaskCreation {
 		Thread.sleep(3000);
 		driver.findElement(By.id("scheduleEnable")).click(); // enable schedule
 		Thread.sleep(2000);
-		driver.findElement(By.id("select_value_label_5")).click();
+		
+		WebElement e1 = driver.findElement(By.id("recurringSelect"));
+		Select s1 = new Select(e1);
+		e1.click();
+		s1.selectByVisibleText("Recurring");
+		
+		
 		Thread.sleep(3000);
 		
-		driver.findElement(By.id("select_option_57")).click(); //Select recurring
+		//driver.findElement(By.xpath("//div[text()='Recurring']")).click(); //Select recurring
 		//driver.findElement(By.id("select_option_58")).click(); //Select one time
 	 
-		driver.findElement(By.id("radio_33")).click();
+		driver.findElement(By.xpath("//md-radio-button[@aria-label=\"Full Day\"]")).click();
 		Thread.sleep(3000);
 	
 		//next 15 day's date
@@ -178,20 +190,20 @@ public class TaskCreation {
         Calendar c = Calendar.getInstance();
         c.setTime(new Date()); // Using today's date
         String startdate = sdf.format(c.getTime());
-        System.out.println(startdate);
+        System.out.println("Group Schedule Start Date: "+startdate);
         
-        c.add(Calendar.DATE, 5); // Adding 5 days
+        c.add(Calendar.DATE, 10); // Adding 10 days
         
         String enddate = sdf.format(c.getTime());
-        System.out.println(enddate);
+        System.out.println("Group Schedule End Date: "+enddate);
        
-		driver.findElement(By.xpath("/html/body/div[1]/div/div/div[2]/div/div/div[2]/form/div[2]/div[7]/div/md-radio-group/div[1]/div[1]/input")).sendKeys(startdate); // Start date
+		driver.findElement(By.xpath("(//input[@ng-model=\"vm.groupStartDate\"])[1]")).sendKeys(startdate); // Start date
 		Thread.sleep(2000);
 		
-		driver.findElement(By.xpath("/html/body/div[1]/div/div/div[2]/div/div/div[2]/form/div[2]/div[7]/div/md-radio-group/div[1]/div[2]/input")).sendKeys(enddate); //End date
+		driver.findElement(By.xpath("(//input[@ng-model=\"vm.groupEndDate\"])[1]")).sendKeys(enddate); //End date
 		Thread.sleep(2000);
 	
-		driver.findElement(By.xpath("//*[@id=\"groupSchedulemodal\"]/div/div/div[3]/button[1]")).click();
+		driver.findElement(By.xpath("(//button[@class ='btn fs-14 fw-500' and text() = 'Save'])[1]")).click();
 		Thread.sleep(2000);
 		System.out.println("Group scheduled successfully.");
 			
@@ -241,7 +253,7 @@ public class TaskCreation {
 	
 	@Test(dependsOnMethods ="groupScheduleRC")
 	//@Test(enabled = false)
-		public void addQuestion() throws InterruptedException {
+		public static void addQuestion() throws InterruptedException {
 		
 			driver.findElement(By.xpath("//button[@title=\"Add a new question\"]")).click();
 			Thread.sleep(2000);
@@ -263,7 +275,7 @@ public class TaskCreation {
 			//driver.findElement(By.xpath("//span[text()=\"Generate Corrective Action\"]")).click(); // disable CA
 			driver.findElement(By.xpath("(//input[@class=\"form-control ng-pristine ng-untouched ng-empty ng-invalid ng-invalid-required\"])[1]")).sendKeys("79.50"); //Target value of CA
 			driver.findElement(By.xpath("//*[@id=\"addEditQuestion\"]/div/div/div[2]/div[5]/div[2]/div[2]/input")).sendKeys("70"); // Min value of CA
-			driver.findElement(By.xpath("//*[@id=\"addEditQuestion\"]/div/div/div[2]/div[5]/div[2]/div[3]/input")).sendKeys("80.12"); // Mxa value of CA
+			driver.findElement(By.xpath("//*[@id=\"addEditQuestion\"]/div/div/div[2]/div[5]/div[2]/div[3]/input")).sendKeys("80.12"); // Max value of CA
 			Thread.sleep(2000);
 			
 			driver.findElement(By.xpath("//md-radio-button[@class=\"group-item d-flex\"]")).click(); //check select knowledge content option
@@ -290,12 +302,12 @@ public class TaskCreation {
 	        Calendar c = Calendar.getInstance();
 	        c.setTime(new Date()); // Using today's date
 	        String Qstartdate = sdf.format(c.getTime());
-	        System.out.println(Qstartdate);
+	        System.out.println("Question Schedule Start Date: "+Qstartdate);
 	        
-	        c.add(Calendar.DATE, 5); // Adding 5 days
+	        c.add(Calendar.DATE, 15 ); // Adding 5 days
 	        
 	        String Qenddate = sdf.format(c.getTime());
-	        System.out.println(Qenddate);
+	        System.out.println("Question Schedule Start Date: "+Qenddate);
 	       
 			driver.findElement(By.xpath("/html/body/div[1]/div/div/div[1]/div[5]/div[5]/div/div/div[2]/div[9]/div[2]/div[1]/div/div[1]/input")).sendKeys(Qstartdate); // Start date
 			Thread.sleep(2000);
@@ -306,10 +318,10 @@ public class TaskCreation {
 			driver.findElement(By.xpath("(//span[text()=\"Only Include This Question On Selected Days Of The Week.\"])[1]")).click();//enable question schedule
 			driver.findElement(By.xpath("//md-select[@class=\"fs-14 fw-400 text-base-primary ng-pristine ng-untouched ng-valid ng-empty ng-valid-md-multiple\"]")).click(); //select day drop down
 			Thread.sleep(2000);
-			driver.findElement(By.id("select_option_52")).click();
+			driver.findElement(By.id("select_option_42")).click();
 			Thread.sleep(2000);
 		
-			driver.findElement(By.xpath("(//*[@class=\"svg-inline--fa fa-times fa-w-12 fa-3x cursor-pointer pull-right\"])[6]")).click();//close popup
+			driver.findElement(By.xpath("(//*[@class=\"svg-inline--fa fa-times fa-w-12 fa-3x cursor-pointer pull-right\"])[3]")).click();//close popup
 			Thread.sleep(2000);
 			driver.findElement(By.xpath("//button[@class=\"btn fs-14 fw-500\" and text() =\"Add\"]")).click();//Add button
 			Thread.sleep(2000);
