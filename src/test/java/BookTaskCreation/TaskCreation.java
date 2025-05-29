@@ -17,6 +17,7 @@ import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
@@ -40,6 +41,15 @@ public class TaskCreation {
 		
 		driver  = WPSlogin.webLogin(BaseUrl,username,password,accessId);
 		Thread.sleep(3000);		
+		
+		driver.findElement(By.xpath("//button[text()='My Apps']")).click();
+		Thread.sleep(3000);
+		
+		driver.findElement(By.xpath("//div[text()='Admin']//parent::div[@class=\"app-name-container\"]")).click();
+		Thread.sleep(3000);
+		
+		driver.findElement(By.xpath("//span[text()='Book']")).click();
+		Thread.sleep(2000);
 		  		
 	}
 	
@@ -47,8 +57,10 @@ public class TaskCreation {
 	//@Test(enabled = false)
 	public static void Tasklist() throws InterruptedException {
 		
-		driver.get("https://opssite.workpulse.com/Adminbook/taskmanagement");	
-		Thread.sleep(3000);
+		driver.get("https://opssite.workpulse.com/AdminMD#booktask");	
+		WebElement frame = driver.findElement(By.id("webViewFrame"));
+		driver.switchTo().frame(frame);
+		Thread.sleep(2000);
 		
 		driver.findElement(By.xpath("(//input[@class=\"dx-texteditor-input\"])[1]")).sendKeys(taskName);
 		Thread.sleep(3000);
@@ -63,8 +75,9 @@ public class TaskCreation {
 	@Test(dependsOnMethods = "setup")
 	public static void addTask() throws InterruptedException {
 		
-		driver.get("https://opssite.workpulse.com/Adminbook/taskmanagement");
-		Thread.sleep(3000);
+		WebElement frame = driver.findElement(By.id("webViewFrame"));
+		driver.switchTo().frame(frame);
+		Thread.sleep(2000);
 		driver.findElement(By.xpath("//*[@class = \"btn btn-outline-header ng-scope\"]")).click();
 		Thread.sleep(3000);
 //		  Random rnd = new Random();
@@ -75,10 +88,10 @@ public class TaskCreation {
 		driver.findElement(By.id("taskName")).sendKeys(taskName);
 		
 		driver.findElement(By.id("select_value_label_0")).click();//Add general task
-		Thread.sleep(4000);
+		Thread.sleep(2000);
 		
-		//driver.findElement(By.xpath("//div[@class=\"md-text ng-binding\" and text()='Shift']//parent :: md-option[@class=\"ng-scope md-ink-ripple\"]")).click();//select shift
-		driver.findElement(By.xpath("//div[@class=\"md-text ng-binding\" and text()='General']")).click();//Select general Task
+		driver.findElement(By.xpath("//div[@class=\"md-text ng-binding\" and text()='Shift']//parent :: md-option[@class=\"ng-scope md-ink-ripple\"]")).click();//select shift
+		//driver.findElement(By.xpath("//div[@class=\"md-text ng-binding\" and text()='General']")).click();//Select general Task
 		
 		driver.findElement(By.id("select_value_label_1")).click();//click on category label
 		Thread.sleep(2000);
@@ -106,10 +119,18 @@ public class TaskCreation {
 		Thread.sleep(2000);
 		driver.findElement(By.xpath("//a[@class=\"btn justify-content-start me-2 btn-secondary\" and text()='Update']")).click();//update role
 		Thread.sleep(2000);
+		System.out.println("role added");
 		
 		driver.navigate().back();
-	
-		WebElement location = driver.findElement(By.xpath("//*[@id=\"mainPage\"]/div[5]/div[1]/div[2]/div[2]/div[2]/div/div/span"));
+		Thread.sleep(2000);
+		System.out.println("Navigate");
+		
+		//WebElement frame1 = driver.findElement(By.id("webViewFrame"));
+		driver.switchTo().frame(frame);
+		Thread.sleep(2000);
+
+		
+		WebElement location = driver.findElement(By.xpath("/html/body/div[1]/div/div/div[1]/div[5]/div[1]/div[2]/div[2]/div[2]/div/div"));
 		wait.until(ExpectedConditions.elementToBeClickable(location));
 		Thread.sleep(3000);
 		location.click();//click on select Location
@@ -129,6 +150,10 @@ public class TaskCreation {
 		
 		driver.navigate().back();
 		Thread.sleep(000);
+		
+		//WebElement frame1 = driver.findElement(By.id("webViewFrame"));
+		driver.switchTo().frame(frame);
+		Thread.sleep(2000);
 		
 		driver.findElement(By.xpath("//*[@id=\"mainPage\"]/div[5]/div[1]/div[1]/div/div/md-switch")).click();//inactive task
 		Thread.sleep(2000);
@@ -331,6 +356,10 @@ public class TaskCreation {
 			driver.findElement(By.xpath("//span[text() = \"Book Task\"]")).click();
 		
 		}
+	@AfterClass
+	    public static void closebrowser() {
+	    	driver.close();
+	    }
 	
 	}
 
