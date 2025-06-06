@@ -19,9 +19,9 @@ import io.github.bonigarcia.wdm.WebDriverManager;
 
 
 public class WPSlogin {
-	static WebDriver driver;
+	public static WebDriver driver;
 	
-@Test()
+@Test
 	@Parameters({"BaseUrl","username","password","accessId"})
 	public static WebDriver webLogin(String BaseUrl, String username, String password , String accessId) throws InterruptedException {
 	
@@ -37,25 +37,9 @@ public class WPSlogin {
 		  driver.findElement(By.id("loginbtn")).click();
 		  Thread.sleep(3000);
 		return driver;
-		  
-		
-		
+		 	
 	}
 
-	@DataProvider
-	 public Object[][] getData() {
-		
-		Object data [][] = new Object[2][3];
-		data [0][0] = "Nitisha";
-		data [0][1] = "QAtest123#";
-		data [0][2] = "4444";
-		
-		data [1][0] = "admin@workpulse.com";
-		data [1][1] = "wp4321";
-		data [1][2] = "Global";
-		return data;
-			
-	}
 	
 public static String getScreenshot(String testCaseName, WebDriver driver) throws IOException {
 	

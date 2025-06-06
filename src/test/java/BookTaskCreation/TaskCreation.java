@@ -16,7 +16,9 @@ import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.ui.ExpectedCondition;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.Select;
+import org.openqa.selenium.support.ui.Wait;
 import org.openqa.selenium.support.ui.WebDriverWait;
+import org.testng.Assert;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Parameters;
@@ -157,11 +159,14 @@ public class TaskCreation {
 		
 		driver.findElement(By.xpath("//*[@id=\"mainPage\"]/div[5]/div[1]/div[1]/div/div/md-switch")).click();//inactive task
 		Thread.sleep(2000);
-	
+	   
 		driver.findElement(By.xpath("//button[@class='btn btn-outline-header' and text()='Save']")).click();//click on save
-	
-		System.out.println("Task created successfully.");
+
+		wait.until(ExpectedConditions.visibilityOfElementLocated((By.xpath("//span[@class = 'md-toast-text ng-binding']"))));
+		String toastmessage = driver.findElement(By.xpath("//span[@class = 'md-toast-text ng-binding']")).getText();
+		System.out.println(toastmessage);
 		
+		Assert.assertEquals(toastmessage, "Task created successfully.");
 		Thread.sleep(5000);
 	
 		  }

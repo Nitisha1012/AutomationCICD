@@ -15,6 +15,7 @@
           <include name="addTask"/>
           <include name="groupScheduleRC"/>
           <include name="addGroup"/>
+          <include name="closebrowser"/>
           <include name="addQuestion"/>
           <include name="setup"/>
           <include name="Tasklist"/>
