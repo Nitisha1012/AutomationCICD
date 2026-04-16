@@ -9,11 +9,62 @@
 <table>
 <tr><th>Test</th><th># Passed</th><th># Skipped</th><th># Retried</th><th># Failed</th><th>Time (ms)</th><th>Included Groups</th><th>Excluded Groups</th></tr>
 <tr><th colspan="8">Suite</th></tr>
-<tr><td><a href="#t0">Test</a></td><td class="num">2</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">42,907</td><td></td><td></td></tr>
+<tr><td><a href="#t0">Book task creation</a></td><td class="num">0</td><td class="num attn">8</td><td class="num">0</td><td class="num attn">1</td><td class="num">72,438</td><td></td><td></td></tr>
 </table>
-<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Test &#8212; passed</th></tr><tr class="passedeven"><td rowspan="2">AdminLogin.MultipleLogin</td><td><a href="#m0">webLogin</a></td><td rowspan="2">1749212039798</td><td rowspan="2">21738</td></tr><tr class="passedeven"><td><a href="#m1">webLogin</a></td></tr></tbody>
+<table id='summary'><thead><tr><th>Class</th><th>Method</th><th>Start</th><th>Time (ms)</th></tr></thead><tbody><tr><th colspan="4">Suite</th></tr></tbody><tbody id="t0"><tr><th colspan="4">Book task creation &#8212; failed</th></tr><tr class="failedeven"><td rowspan="1">BookTaskCreation.TaskCreation</td><td><a href="#m0">setup</a></td><td rowspan="1">1775558702850</td><td rowspan="1">72275</td></tr><tr><th colspan="4">Book task creation &#8212; skipped</th></tr><tr class="skippedeven"><td rowspan="8">BookTaskCreation.TaskCreation</td><td><a href="#m1">Tasklist</a></td><td rowspan="1">1775558775258</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m2">addGroup</a></td><td rowspan="1">1775558775241</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m3">addGroup_validation</a></td><td rowspan="1">1775558775244</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m4">addQuestion</a></td><td rowspan="1">1775558775251</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m5">addQuestion_validation</a></td><td rowspan="1">1775558775255</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m6">addTask</a></td><td rowspan="1">1775558775234</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m7">addTask_validation</a></td><td rowspan="1">1775558775237</td><td rowspan="1">0</td></tr><tr class="skippedeven"><td><a href="#m8">groupScheduleRC</a></td><td rowspan="1">1775558775247</td><td rowspan="1">0</td></tr></tbody>
 </table>
-<h2>Test</h2><h3 id="m0">AdminLogin.MultipleLogin#webLogin</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th><th>Parameter #3</th></tr><tr class="param stripe"><td>admin@workpulse.com</td><td>wp4321</td><td>Global</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
-<h3 id="m1">AdminLogin.MultipleLogin#webLogin</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th><th>Parameter #3</th></tr><tr class="param stripe"><td>Nitisha</td><td>QAtest123#</td><td>4444</td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h2>Book task creation</h2><h3 id="m0">BookTaskCreation.TaskCreation#setup</h3><table class="result"><tr class="param"><th>Parameter #1</th><th>Parameter #2</th><th>Parameter #3</th><th>Parameter #4</th></tr><tr class="param stripe"><td>https://opssite.workpulse.com</td><td>Nitisha</td><td>QAtest123!</td><td>4444</td></tr><tr><th colspan="4">Exception</th></tr><tr><td colspan="4"><div class="stacktrace">org.openqa.selenium.ElementClickInterceptedException: element click intercepted: Element &lt;button class=&quot;nav-link &quot; id=&quot;myapps-tab&quot; data-toggle=&quot;tab&quot; data-target=&quot;#myapps&quot; type=&quot;button&quot; role=&quot;tab&quot; aria-controls=&quot;nav-order&quot; aria-selected=&quot;true&quot;&gt;...&lt;/button&gt; is not clickable at point (232, 80). Other element would receive the click: &lt;div class=&quot;bootbox modal bootbox-alert show&quot; tabindex=&quot;-1&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; style=&quot;display: block;&quot;&gt;...&lt;/div&gt;
+  (Session info: chrome=146.0.7680.178)
+Build info: version: &apos;4.23.1&apos;, revision: &apos;656257d8e9&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;21.0.9&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [9a48c89f018f2e4dd239d1724b3a2ef0, clickElement {id=f.1C07FECF0E53A7F6E5783945C629B850.d.CFCEF263BFA8F46AEB65D46EE10148B0.e.119}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 146.0.7680.178, chrome: {chromedriverVersion: 146.0.7680.165 (4b989da09e1..., userDataDir: C:\Users\WORKPU~1\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:49794}, goog:processID: 10540, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:49794/devtoo..., se:cdpVersion: 146.0.7680.178, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Element: [[ChromeDriver: chrome on windows (9a48c89f018f2e4dd239d1724b3a2ef0)] -&gt; xpath: //button[text()=&apos;My Apps&apos;]]
+Session ID: 9a48c89f018f2e4dd239d1724b3a2ef0
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:190)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at org.openqa.selenium.remote.RemoteWebElement.execute(RemoteWebElement.java:223)
+	at org.openqa.selenium.remote.RemoteWebElement.click(RemoteWebElement.java:76)
+	at BookTaskCreation.TaskCreation.setup(TaskCreation.java:47)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 28 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m1">BookTaskCreation.TaskCreation#Tasklist</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.Tasklist() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addQuestion_validation() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m2">BookTaskCreation.TaskCreation#addGroup</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addGroup() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addTask_validation() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m3">BookTaskCreation.TaskCreation#addGroup_validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addGroup_validation() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addGroup() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m4">BookTaskCreation.TaskCreation#addQuestion</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addQuestion() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.groupScheduleRC() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m5">BookTaskCreation.TaskCreation#addQuestion_validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addQuestion_validation() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addQuestion() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m6">BookTaskCreation.TaskCreation#addTask</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addTask() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.setup() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m7">BookTaskCreation.TaskCreation#addTask_validation</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addTask_validation() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addTask() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
+<h3 id="m8">BookTaskCreation.TaskCreation#groupScheduleRC</h3><table class="result"><tr><th>Exception</th></tr><tr><td><div class="stacktrace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.groupScheduleRC() on instance BookTaskCreation.TaskCreation@64b0598 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addGroup_validation() on instance BookTaskCreation.TaskCreation@64b0598]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+... Removed 18 stack frames</div></td></tr></table><p class="totop"><a href="#summary">back to summary</a></p>
 </body>
 </html>

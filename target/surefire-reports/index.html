@@ -25,7 +25,7 @@
       <span class="top-banner-title-font">Test results</span>
       <button id="button" class="button">Switch Retro Theme</button> <!-- button -->
       <br/>
-      <span class="top-banner-font-1">1 suite</span>
+      <span class="top-banner-font-1">1 suite, 1 failed test</span>
     </div> <!-- top-banner-root -->
     <div class="navigator-root">
       <div class="navigator-suite-header">
@@ -39,7 +39,7 @@
         <div class="rounded-window">
           <div class="suite-header light-rounded-window-top">
             <a href="#" panel-name="suite-Suite" class="navigator-link">
-              <span class="suite-name border-passed">Suite</span>
+              <span class="suite-name border-failed">Suite</span>
             </a> <!-- navigator-link -->
           </div> <!-- suite-header light-rounded-window-top -->
           <div class="navigator-suite-content">
@@ -50,7 +50,7 @@
               <ul>
                 <li>
                   <a href="#" panel-name="test-xml-Suite" class="navigator-link ">
-                    <span>C:\Users\workp\eclipse-workspace\BookTaskadmin\testSuites\Book Task Creation testng.xml</span>
+                    <span>C:\Users\Workpulse\eclipse-workspace\BookTaskadmin\testSuites\Book_Task_Creation_testng.xml</span>
                   </a> <!-- navigator-link  -->
                 </li>
                 <li>
@@ -92,7 +92,65 @@
               <div class="suite-section-content">
                 <ul>
                   <li>
-                    <span class="method-stats">6 methods,   6 passed</span>
+                    <span class="method-stats">9 methods, 1 failed,  7 skipped,  1 passed</span>
+                  </li>
+                  <li>
+                    <span class="method-list-title failed">Failed methods</span>
+                    <span class="show-or-hide-methods failed">
+                      <a href="#" panel-name="suite-Suite" class="hide-methods failed suite-Suite"> (hide)</a> <!-- hide-methods failed suite-Suite -->
+                      <a href="#" panel-name="suite-Suite" class="show-methods failed suite-Suite"> (show)</a> <!-- show-methods failed suite-Suite -->
+                    </span>
+                    <div class="method-list-content failed suite-Suite">
+                      <span>
+                        <img src="failed.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addTask">addTask</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content failed suite-Suite -->
+                  </li>
+                  <li>
+                    <span class="method-list-title skipped">Skipped methods</span>
+                    <span class="show-or-hide-methods skipped">
+                      <a href="#" panel-name="suite-Suite" class="hide-methods skipped suite-Suite"> (hide)</a> <!-- hide-methods skipped suite-Suite -->
+                      <a href="#" panel-name="suite-Suite" class="show-methods skipped suite-Suite"> (show)</a> <!-- show-methods skipped suite-Suite -->
+                    </span>
+                    <div class="method-list-content skipped suite-Suite">
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="Tasklist">Tasklist</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addGroup">addGroup</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addGroup_validation">addGroup_validation</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addQuestion">addQuestion</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addQuestion_validation">addQuestion_validation</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addTask_validation">addTask_validation</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                      <span>
+                        <img src="skipped.png" width="3%"/>
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="groupScheduleRC">groupScheduleRC</a> <!-- method navigator-link -->
+                      </span>
+                      <br/>
+                    </div> <!-- method-list-content skipped suite-Suite -->
                   </li>
                   <li>
                     <span class="method-list-title passed">Passed methods</span>
@@ -103,32 +161,7 @@
                     <div class="method-list-content passed suite-Suite">
                       <span>
                         <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="Tasklist">Tasklist</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addGroup">addGroup</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addQuestion">addQuestion</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="addTask">addTask</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="groupScheduleRC">groupScheduleRC</a> <!-- method navigator-link -->
-                      </span>
-                      <br/>
-                      <span>
-                        <img src="passed.png" width="3%"/>
-                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="setup(https://opssite.workpulse.com, Nitisha, QAtest123#, 4444)">setup(https://opssite.workpulse.com, Nitisha, QAtest123#, 4444)</a> <!-- method navigator-link -->
+                        <a href="#" panel-name="suite-Suite" title="BookTaskCreation.TaskCreation" class="method navigator-link" hash-for-method="setup(https://opssite.workpulse.com, Nitisha, QAtest123!, 4444)">setup(https://opssite.workpulse.com, Nitisha, QAtest123!, 4444)</a> <!-- method navigator-link -->
                       </span>
                       <br/>
                     </div> <!-- method-list-content passed suite-Suite -->
@@ -143,9 +176,48 @@
     <div class="wrapper">
       <div class="main-panel-root">
         <div panel-name="suite-Suite" class="panel Suite">
-          <div class="suite-Suite-class-passed">
+          <div class="suite-Suite-class-failed">
             <div class="main-panel-header rounded-window-top">
-              <img src="passed.png"/>
+              <img src="failed.png"/>
+              <span class="class-name">BookTaskCreation.TaskCreation</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
+              <div class="method">
+                <div class="method-content">
+                  <a name="addTask">
+                  </a> <!-- addTask -->
+                  <span class="method-name">addTask</span>
+                  <div class="stack-trace">org.openqa.selenium.NoSuchElementException: no such element: Unable to locate element: {&quot;method&quot;:&quot;xpath&quot;,&quot;selector&quot;:&quot;//a[@class=&quot;btn justify-content-start me-2 btn-secondary&quot; and text()=&apos;Update&apos;]&quot;}
+  (Session info: chrome=147.0.7727.56)
+For documentation on this error, please visit: https://www.selenium.dev/documentation/webdriver/troubleshooting/errors#no-such-element-exception
+Build info: version: &apos;4.28.1&apos;, revision: &apos;73f5ad48a2&apos;
+System info: os.name: &apos;Windows 11&apos;, os.arch: &apos;amd64&apos;, os.version: &apos;10.0&apos;, java.version: &apos;25.0.2&apos;
+Driver info: org.openqa.selenium.chrome.ChromeDriver
+Command: [65036d48071e0f495bcec2045aca0c2d, findElement {using=xpath, value=//a[@class=&quot;btn justify-content-start me-2 btn-secondary&quot; and text()=&apos;Update&apos;]}]
+Capabilities {acceptInsecureCerts: false, browserName: chrome, browserVersion: 147.0.7727.56, chrome: {chromedriverVersion: 147.0.7727.56 (b28eac7a1a97..., userDataDir: C:\Users\WORKPU~1\AppData\L...}, fedcm:accounts: true, goog:chromeOptions: {debuggerAddress: localhost:60663}, goog:processID: 19540, networkConnectionEnabled: false, pageLoadStrategy: normal, platformName: windows, proxy: Proxy(), se:cdp: ws://localhost:60663/devtoo..., se:cdpVersion: 147.0.7727.56, setWindowRect: true, strictFileInteractability: false, timeouts: {implicit: 0, pageLoad: 300000, script: 30000}, unhandledPromptBehavior: dismiss and notify, webauthn:extension:credBlob: true, webauthn:extension:largeBlob: true, webauthn:extension:minPinLength: true, webauthn:extension:prf: true, webauthn:virtualAuthenticators: true}
+Session ID: 65036d48071e0f495bcec2045aca0c2d
+	at org.openqa.selenium.remote.ErrorCodec.decode(ErrorCodec.java:167)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:138)
+	at org.openqa.selenium.remote.codec.w3c.W3CHttpResponseCodec.decode(W3CHttpResponseCodec.java:50)
+	at org.openqa.selenium.remote.HttpCommandExecutor.execute(HttpCommandExecutor.java:215)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.invokeExecute(DriverCommandExecutor.java:216)
+	at org.openqa.selenium.remote.service.DriverCommandExecutor.execute(DriverCommandExecutor.java:174)
+	at org.openqa.selenium.remote.RemoteWebDriver.execute(RemoteWebDriver.java:545)
+	at org.openqa.selenium.remote.ElementLocation$ElementFinder$2.findElement(ElementLocation.java:165)
+	at org.openqa.selenium.remote.ElementLocation.findElement(ElementLocation.java:59)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:368)
+	at org.openqa.selenium.remote.RemoteWebDriver.findElement(RemoteWebDriver.java:362)
+	at BookTaskCreation.TaskCreation.addTask(TaskCreation.java:123)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 32 stack frames
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Suite-class-failed -->
+          <div class="suite-Suite-class-skipped">
+            <div class="main-panel-header rounded-window-top">
+              <img src="skipped.png"/>
               <span class="class-name">BookTaskCreation.TaskCreation</span>
             </div> <!-- main-panel-header rounded-window-top -->
             <div class="main-panel-content rounded-window-bottom">
@@ -154,6 +226,11 @@
                   <a name="Tasklist">
                   </a> <!-- Tasklist -->
                   <span class="method-name">Tasklist</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.Tasklist() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addQuestion_validation() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
@@ -161,6 +238,23 @@
                   <a name="addGroup">
                   </a> <!-- addGroup -->
                   <span class="method-name">addGroup</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addGroup() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addTask_validation() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="addGroup_validation">
+                  </a> <!-- addGroup_validation -->
+                  <span class="method-name">addGroup_validation</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addGroup_validation() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addGroup() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
@@ -168,13 +262,35 @@
                   <a name="addQuestion">
                   </a> <!-- addQuestion -->
                   <span class="method-name">addQuestion</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addQuestion() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.groupScheduleRC() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
                 <div class="method-content">
-                  <a name="addTask">
-                  </a> <!-- addTask -->
-                  <span class="method-name">addTask</span>
+                  <a name="addQuestion_validation">
+                  </a> <!-- addQuestion_validation -->
+                  <span class="method-name">addQuestion_validation</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addQuestion_validation() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addQuestion() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
+                </div> <!-- method-content -->
+              </div> <!-- method -->
+              <div class="method">
+                <div class="method-content">
+                  <a name="addTask_validation">
+                  </a> <!-- addTask_validation -->
+                  <span class="method-name">addTask_validation</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.addTask_validation() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addTask() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
                 </div> <!-- method-content -->
               </div> <!-- method -->
               <div class="method">
@@ -182,14 +298,27 @@
                   <a name="groupScheduleRC">
                   </a> <!-- groupScheduleRC -->
                   <span class="method-name">groupScheduleRC</span>
+                  <div class="stack-trace">java.lang.Throwable: Method BookTaskCreation.TaskCreation.groupScheduleRC() on instance BookTaskCreation.TaskCreation@3f6f6701 depends on not successfully finished methods 
+[BookTaskCreation.TaskCreation.addGroup_validation() on instance BookTaskCreation.TaskCreation@3f6f6701]
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+... Removed 22 stack frames
+</div> <!-- stack-trace -->
                 </div> <!-- method-content -->
               </div> <!-- method -->
+            </div> <!-- main-panel-content rounded-window-bottom -->
+          </div> <!-- suite-Suite-class-skipped -->
+          <div class="suite-Suite-class-passed">
+            <div class="main-panel-header rounded-window-top">
+              <img src="passed.png"/>
+              <span class="class-name">BookTaskCreation.TaskCreation</span>
+            </div> <!-- main-panel-header rounded-window-top -->
+            <div class="main-panel-content rounded-window-bottom">
               <div class="method">
                 <div class="method-content">
-                  <a name="setup(https://opssite.workpulse.com, Nitisha, QAtest123#, 4444)">
-                  </a> <!-- setup(https://opssite.workpulse.com, Nitisha, QAtest123#, 4444) -->
+                  <a name="setup(https://opssite.workpulse.com, Nitisha, QAtest123!, 4444)">
+                  </a> <!-- setup(https://opssite.workpulse.com, Nitisha, QAtest123!, 4444) -->
                   <span class="method-name">setup</span>
-                  <span class="parameters">(https://opssite.workpulse.com,Nitisha,QAtest123#,4444)</span>
+                  <span class="parameters">(https://opssite.workpulse.com,Nitisha,QAtest123!,4444)</span>
                 </div> <!-- method-content -->
               </div> <!-- method -->
             </div> <!-- main-panel-content rounded-window-bottom -->
@@ -197,7 +326,7 @@
         </div> <!-- panel Suite -->
         <div panel-name="test-xml-Suite" class="panel">
           <div class="main-panel-header rounded-window-top">
-            <span class="header-content">C:\Users\workp\eclipse-workspace\BookTaskadmin\testSuites\Book Task Creation testng.xml</span>
+            <span class="header-content">C:\Users\Workpulse\eclipse-workspace\BookTaskadmin\testSuites\Book_Task_Creation_testng.xml</span>
           </div> <!-- main-panel-header rounded-window-top -->
           <div class="main-panel-content rounded-window-bottom">
             <pre>
@@ -205,7 +334,7 @@
 &lt;!DOCTYPE suite SYSTEM &quot;https://testng.org/testng-1.0.dtd&quot;&gt;
 &lt;suite name=&quot;Suite&quot; verbose=&quot;0&quot;&gt;
   &lt;parameter name=&quot;accessId&quot; value=&quot;4444&quot;/&gt;
-  &lt;parameter name=&quot;password&quot; value=&quot;QAtest123#&quot;/&gt;
+  &lt;parameter name=&quot;password&quot; value=&quot;QAtest123!&quot;/&gt;
   &lt;parameter name=&quot;BaseUrl&quot; value=&quot;https://opssite.workpulse.com&quot;/&gt;
   &lt;parameter name=&quot;username&quot; value=&quot;Nitisha&quot;/&gt;
   &lt;listeners&gt;
@@ -213,7 +342,7 @@
   &lt;/listeners&gt;
   &lt;test thread-count=&quot;5&quot; name=&quot;Book task creation&quot; verbose=&quot;0&quot;&gt;
     &lt;classes&gt;
-      &lt;class name=&quot;AdminLogin.WPSlogin&quot;/&gt;
+      &lt;class name=&quot;AdminLogin.WPSLoginTest&quot;/&gt;
       &lt;class name=&quot;BookTaskCreation.TaskCreation&quot;/&gt;
     &lt;/classes&gt;
   &lt;/test&gt; &lt;!-- Book task creation --&gt;
@@ -254,36 +383,48 @@ data.addColumn('number', 'Number');
 data.addColumn('string', 'Method');
 data.addColumn('string', 'Class');
 data.addColumn('number', 'Time (ms)');
-data.addRows(6);
+data.addRows(9);
 data.setCell(0, 0, 0)
-data.setCell(0, 1, 'addTask')
+data.setCell(0, 1, 'setup')
 data.setCell(0, 2, 'BookTaskCreation.TaskCreation')
-data.setCell(0, 3, 55046);
+data.setCell(0, 3, 43914);
 data.setCell(1, 0, 1)
-data.setCell(1, 1, 'addQuestion')
+data.setCell(1, 1, 'addTask')
 data.setCell(1, 2, 'BookTaskCreation.TaskCreation')
-data.setCell(1, 3, 41324);
+data.setCell(1, 3, 25873);
 data.setCell(2, 0, 2)
-data.setCell(2, 1, 'setup')
+data.setCell(2, 1, 'addTask_validation')
 data.setCell(2, 2, 'BookTaskCreation.TaskCreation')
-data.setCell(2, 3, 36186);
+data.setCell(2, 3, 1);
 data.setCell(3, 0, 3)
-data.setCell(3, 1, 'groupScheduleRC')
+data.setCell(3, 1, 'addGroup')
 data.setCell(3, 2, 'BookTaskCreation.TaskCreation')
-data.setCell(3, 3, 17944);
+data.setCell(3, 3, 0);
 data.setCell(4, 0, 4)
-data.setCell(4, 1, 'addGroup')
+data.setCell(4, 1, 'groupScheduleRC')
 data.setCell(4, 2, 'BookTaskCreation.TaskCreation')
-data.setCell(4, 3, 10656);
+data.setCell(4, 3, 0);
 data.setCell(5, 0, 5)
-data.setCell(5, 1, 'Tasklist')
+data.setCell(5, 1, 'addQuestion')
 data.setCell(5, 2, 'BookTaskCreation.TaskCreation')
-data.setCell(5, 3, 9838);
+data.setCell(5, 3, 0);
+data.setCell(6, 0, 6)
+data.setCell(6, 1, 'addGroup_validation')
+data.setCell(6, 2, 'BookTaskCreation.TaskCreation')
+data.setCell(6, 3, 0);
+data.setCell(7, 0, 7)
+data.setCell(7, 1, 'addQuestion_validation')
+data.setCell(7, 2, 'BookTaskCreation.TaskCreation')
+data.setCell(7, 3, 0);
+data.setCell(8, 0, 8)
+data.setCell(8, 1, 'Tasklist')
+data.setCell(8, 2, 'BookTaskCreation.TaskCreation')
+data.setCell(8, 3, 0);
 window.suiteTableData['Suite']= { tableData: data, tableDiv: 'times-div-Suite'}
 return data;
 }
               </script>
-              <span class="suite-total-time">Total running time: 2 minutes</span>
+              <span class="suite-total-time">Total running time: 1 minutes</span>
               <div id="times-div-Suite">
               </div> <!-- times-div-Suite -->
             </div> <!-- times-div -->
@@ -318,28 +459,14 @@ return data;
             <div class="chronological-class">
               <div class="chronological-class-name">BookTaskCreation.TaskCreation</div> <!-- chronological-class-name -->
               <div class="test-method">
-                <span class="method-name">setup(https://opssite.workpulse.com, Nitisha, QAtest123#, 4444)</span>
+                <span class="method-name">setup(https://opssite.workpulse.com, Nitisha, QAtest123!, 4444)</span>
                 <span class="method-start">0 ms</span>
               </div> <!-- test-method -->
               <div class="test-method">
+                <img src="failed.png">
+                </img>
                 <span class="method-name">addTask</span>
-                <span class="method-start">36200 ms</span>
-              </div> <!-- test-method -->
-              <div class="test-method">
-                <span class="method-name">addGroup</span>
-                <span class="method-start">91247 ms</span>
-              </div> <!-- test-method -->
-              <div class="test-method">
-                <span class="method-name">groupScheduleRC</span>
-                <span class="method-start">101906 ms</span>
-              </div> <!-- test-method -->
-              <div class="test-method">
-                <span class="method-name">addQuestion</span>
-                <span class="method-start">119851 ms</span>
-              </div> <!-- test-method -->
-              <div class="test-method">
-                <span class="method-name">Tasklist</span>
-                <span class="method-start">161177 ms</span>
+                <span class="method-start">43933 ms</span>
               </div> <!-- test-method -->
           </div> <!-- main-panel-content rounded-window-bottom -->
         </div> <!-- panel -->

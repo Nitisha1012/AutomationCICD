@@ -1,27 +1,20 @@
 package AdminLogin;
-
 import java.io.File;
 import java.io.IOException;
-
 import org.apache.commons.io.FileUtils;
 import org.openqa.selenium.By;
 import org.openqa.selenium.OutputType;
 import org.openqa.selenium.TakesScreenshot;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.remote.RemoteWebDriver;
-import org.testng.annotations.DataProvider;
 import org.testng.annotations.Parameters;
 import org.testng.annotations.Test;
-
-import freemarker.core.ReturnInstruction.Return;
 import io.github.bonigarcia.wdm.WebDriverManager;
-
 
 public class WPSlogin {
 	public static WebDriver driver;
 	
-@Test
+    @Test
 	@Parameters({"BaseUrl","username","password","accessId"})
 	public static WebDriver webLogin(String BaseUrl, String username, String password , String accessId) throws InterruptedException {
 	
@@ -37,21 +30,14 @@ public class WPSlogin {
 		  driver.findElement(By.id("loginbtn")).click();
 		  Thread.sleep(3000);
 		return driver;
-		 	
 	}
 
-	
-public static String getScreenshot(String testCaseName, WebDriver driver) throws IOException {
-	
-	
-	TakesScreenshot ts = (TakesScreenshot)driver;
-	File source = ts.getScreenshotAs(OutputType.FILE);
-	File file = new File(System.getProperty("user.dir")+"//reports"+ testCaseName + ".png");
-	FileUtils.copyFile(source, file);
-
-	return System.getProperty("user.dir")+"//reports"+ testCaseName + ".png";
-}
-	
-	
-	  
+    public static String getScreenshot(String testCaseName, WebDriver driver) throws IOException {
+	    TakesScreenshot ts = (TakesScreenshot)driver;
+	    File source = ts.getScreenshotAs(OutputType.FILE);
+	    String destinationPath = System.getProperty("user.dir") + "//reports//" + testCaseName + ".png";
+	    File file = new File(destinationPath);
+	    FileUtils.copyFile(source, file);
+	    return destinationPath;
+    }
 }

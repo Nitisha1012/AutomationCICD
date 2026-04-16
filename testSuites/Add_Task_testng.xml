@@ -18,7 +18,7 @@
      <methods>
      
      <exclude name = "addGroup"/>
-     <exclude name = "addTask"/>
+     <Include name = "addTask"/>
      <exclude name = "addQuestion"/>
      <exclude name = "groupschedueoOT"/>
      <exclude name = "groupschedueRC"/>

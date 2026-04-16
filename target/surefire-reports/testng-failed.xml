@@ -2,7 +2,7 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [Suite]" verbose="0">
   <parameter name="accessId" value="4444"/>
-  <parameter name="password" value="QAtest123#"/>
+  <parameter name="password" value="QAtest123!"/>
   <parameter name="BaseUrl" value="https://opssite.workpulse.com"/>
   <parameter name="username" value="Nitisha"/>
   <listeners>
@@ -13,11 +13,14 @@
       <class name="BookTaskCreation.TaskCreation">
         <methods>
           <include name="addTask"/>
-          <include name="groupScheduleRC"/>
           <include name="addGroup"/>
+          <include name="groupScheduleRC"/>
           <include name="addQuestion"/>
+          <include name="addTask_validation"/>
           <include name="setup"/>
+          <include name="addQuestion_validation"/>
           <include name="Tasklist"/>
+          <include name="addGroup_validation"/>
         </methods>
       </class> <!-- BookTaskCreation.TaskCreation -->
     </classes>
